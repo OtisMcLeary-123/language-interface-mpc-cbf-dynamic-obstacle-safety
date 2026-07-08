@@ -1,0 +1,70 @@
+# Block C Paired Delta
+
+Deltas are matched by seed and computed as `language method - baseline`.
+
+| Experiment | Scenario | Language | Baseline | Seeds | Δsuccess | Δcollision | Δclearance | Δpath | Δsolve | Δfeasibility |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| E10 | point_mass_2d_dynamic_obstacle_v1 | Language formulation constraints | Fixed CBF gamma=0.08 | 10 | -0.100 +- 0.352 | 0.000 +- 0.000 | 0.031 +- 0.021 | 0.405 +- 0.749 | -0.004 +- 0.004 | 0.019 +- 0.011 |
+| E10 | point_mass_2d_dynamic_obstacle_v1 | Language formulation constraints | Rule adaptive CBF | 10 | 0.000 +- 0.000 | 0.000 +- 0.000 | -0.013 +- 0.031 | 0.279 +- 0.515 | -0.008 +- 0.004 | 0.024 +- 0.016 |
+| E13 | point_mass_2d_dynamic_obstacle_v1 | Language risk prediction | Fixed CBF gamma=0.08 | 10 | 0.000 +- 0.292 | 0.000 +- 0.000 | 0.156 +- 0.032 | 0.299 +- 0.667 | -0.008 +- 0.022 | -0.158 +- 0.064 |
+| E13 | point_mass_2d_dynamic_obstacle_v1 | Language risk prediction | Rule adaptive CBF | 10 | 0.100 +- 0.352 | 0.000 +- 0.000 | 0.112 +- 0.025 | 0.172 +- 0.499 | -0.005 +- 0.003 | -0.152 +- 0.063 |
+| E14 | point_mass_2d_dynamic_obstacle_v1 | Language trajectory edit | Fixed CBF gamma=0.08 | 10 | -0.200 +- 0.261 | 0.000 +- 0.000 | -0.000 +- 0.054 | 0.441 +- 0.580 | 0.025 +- 0.034 | 0.012 +- 0.012 |
+| E14 | point_mass_2d_dynamic_obstacle_v1 | Language trajectory edit | Rule adaptive CBF | 10 | -0.100 +- 0.457 | 0.000 +- 0.000 | -0.044 +- 0.045 | 0.315 +- 0.685 | 0.020 +- 0.010 | 0.017 +- 0.013 |
+| E9 | point_mass_2d_dynamic_obstacle_v1 | Language objective weights | Fixed CBF gamma=0.08 | 10 | 0.000 +- 0.000 | 0.000 +- 0.000 | -0.006 +- 0.008 | 0.019 +- 0.068 | -0.007 +- 0.008 | -0.004 +- 0.009 |
+| E9 | point_mass_2d_dynamic_obstacle_v1 | Language objective weights | Rule adaptive CBF | 10 | 0.100 +- 0.352 | 0.000 +- 0.000 | -0.050 +- 0.021 | -0.108 +- 0.652 | -0.013 +- 0.007 | 0.001 +- 0.016 |
+| E10 | point_mass_2d_dynamic_obstacle_v1 | Language formulation constraints | Fixed CBF gamma=0.08 | 50 | -0.060 +- 0.130 | 0.000 +- 0.000 | 0.017 +- 0.006 | 0.173 +- 0.237 | -0.015 +- 0.011 | 0.006 +- 0.007 |
+| E10 | point_mass_2d_dynamic_obstacle_v1 | Language formulation constraints | Rule adaptive CBF | 50 | 0.000 +- 0.125 | 0.000 +- 0.000 | -0.013 +- 0.011 | 0.003 +- 0.242 | -0.004 +- 0.008 | 0.019 +- 0.007 |
+| E13 | point_mass_2d_dynamic_obstacle_v1 | Language risk prediction | Fixed CBF gamma=0.08 | 50 | 0.020 +- 0.143 | 0.000 +- 0.000 | 0.130 +- 0.013 | 0.198 +- 0.229 | -0.013 +- 0.010 | -0.181 +- 0.026 |
+| E13 | point_mass_2d_dynamic_obstacle_v1 | Language risk prediction | Rule adaptive CBF | 50 | 0.080 +- 0.157 | 0.000 +- 0.000 | 0.100 +- 0.011 | 0.028 +- 0.230 | -0.004 +- 0.006 | -0.168 +- 0.025 |
+| E14 | point_mass_2d_dynamic_obstacle_v1 | Language trajectory edit | Fixed CBF gamma=0.08 | 50 | -0.140 +- 0.158 | 0.000 +- 0.000 | -0.012 +- 0.017 | 0.050 +- 0.250 | 0.035 +- 0.006 | 0.001 +- 0.006 |
+| E14 | point_mass_2d_dynamic_obstacle_v1 | Language trajectory edit | Rule adaptive CBF | 50 | -0.080 +- 0.166 | 0.000 +- 0.000 | -0.042 +- 0.017 | -0.120 +- 0.259 | 0.003 +- 0.013 | 0.015 +- 0.006 |
+| E9 | point_mass_2d_dynamic_obstacle_v1 | Language objective weights | Fixed CBF gamma=0.08 | 50 | -0.020 +- 0.119 | 0.000 +- 0.000 | -0.004 +- 0.004 | -0.009 +- 0.169 | -0.027 +- 0.009 | -0.006 +- 0.004 |
+| E9 | point_mass_2d_dynamic_obstacle_v1 | Language objective weights | Rule adaptive CBF | 50 | 0.040 +- 0.137 | 0.000 +- 0.000 | -0.034 +- 0.009 | -0.179 +- 0.201 | -0.020 +- 0.011 | 0.008 +- 0.006 |
+| E10 | fast_crossing_v1 | Language formulation constraints | Fixed CBF gamma=0.08 | 50 | -0.020 +- 0.039 | 0.020 +- 0.039 | 0.005 +- 0.002 | -0.049 +- 0.118 | 0.016 +- 0.004 | -0.016 +- 0.019 |
+| E10 | fast_crossing_v1 | Language formulation constraints | Rule adaptive CBF | 50 | -0.020 +- 0.039 | 0.020 +- 0.039 | -0.024 +- 0.012 | -0.099 +- 0.117 | 0.000 +- 0.003 | -0.001 +- 0.019 |
+| E13 | fast_crossing_v1 | Language risk prediction | Fixed CBF gamma=0.08 | 50 | -0.020 +- 0.039 | 0.020 +- 0.039 | 0.027 +- 0.014 | -0.011 +- 0.127 | 0.007 +- 0.004 | -0.055 +- 0.020 |
+| E13 | fast_crossing_v1 | Language risk prediction | Rule adaptive CBF | 50 | -0.020 +- 0.039 | 0.020 +- 0.039 | -0.003 +- 0.004 | -0.062 +- 0.124 | -0.005 +- 0.002 | -0.040 +- 0.020 |
+| E14 | fast_crossing_v1 | Language trajectory edit | Fixed CBF gamma=0.08 | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | -0.001 +- 0.002 | 0.090 +- 0.054 | 0.017 +- 0.009 | 0.038 +- 0.009 |
+| E14 | fast_crossing_v1 | Language trajectory edit | Rule adaptive CBF | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | -0.030 +- 0.013 | 0.039 +- 0.050 | 0.010 +- 0.003 | 0.053 +- 0.010 |
+| E9 | fast_crossing_v1 | Language objective weights | Fixed CBF gamma=0.08 | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | -0.000 +- 0.001 | 0.005 +- 0.009 | -0.002 +- 0.009 | 0.005 +- 0.002 |
+| E9 | fast_crossing_v1 | Language objective weights | Rule adaptive CBF | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | -0.030 +- 0.013 | -0.046 +- 0.012 | -0.006 +- 0.002 | 0.020 +- 0.005 |
+| E10 | head_on_v1 | Language formulation constraints | Fixed CBF gamma=0.08 | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | 0.004 +- 0.006 | 0.002 +- 0.007 | 0.002 +- 0.009 | -0.008 +- 0.004 |
+| E10 | head_on_v1 | Language formulation constraints | Rule adaptive CBF | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | -0.057 +- 0.011 | -0.050 +- 0.019 | -0.001 +- 0.002 | 0.019 +- 0.005 |
+| E13 | head_on_v1 | Language risk prediction | Fixed CBF gamma=0.08 | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | 0.095 +- 0.012 | 0.060 +- 0.012 | 0.011 +- 0.002 | -0.060 +- 0.006 |
+| E13 | head_on_v1 | Language risk prediction | Rule adaptive CBF | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | 0.034 +- 0.012 | 0.008 +- 0.017 | -0.001 +- 0.003 | -0.032 +- 0.005 |
+| E14 | head_on_v1 | Language trajectory edit | Fixed CBF gamma=0.08 | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | -0.016 +- 0.015 | 0.083 +- 0.038 | 0.019 +- 0.003 | 0.036 +- 0.009 |
+| E14 | head_on_v1 | Language trajectory edit | Rule adaptive CBF | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | -0.077 +- 0.015 | 0.031 +- 0.041 | 0.012 +- 0.002 | 0.064 +- 0.010 |
+| E9 | head_on_v1 | Language objective weights | Fixed CBF gamma=0.08 | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | 0.001 +- 0.002 | 0.017 +- 0.018 | -0.011 +- 0.012 | 0.006 +- 0.004 |
+| E9 | head_on_v1 | Language objective weights | Rule adaptive CBF | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | -0.059 +- 0.010 | -0.035 +- 0.024 | -0.014 +- 0.015 | 0.034 +- 0.007 |
+| E10 | late_crossing_v1 | Language formulation constraints | Fixed CBF gamma=0.08 | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | 0.018 +- 0.005 | 0.023 +- 0.010 | 0.007 +- 0.016 | -0.004 +- 0.015 |
+| E10 | late_crossing_v1 | Language formulation constraints | Rule adaptive CBF | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | -0.041 +- 0.009 | -0.032 +- 0.017 | -0.003 +- 0.015 | 0.038 +- 0.015 |
+| E13 | late_crossing_v1 | Language risk prediction | Fixed CBF gamma=0.08 | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | 0.140 +- 0.011 | 0.259 +- 0.027 | 0.004 +- 0.011 | -0.210 +- 0.049 |
+| E13 | late_crossing_v1 | Language risk prediction | Rule adaptive CBF | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | 0.081 +- 0.013 | 0.204 +- 0.033 | 0.000 +- 0.002 | -0.167 +- 0.048 |
+| E14 | late_crossing_v1 | Language trajectory edit | Fixed CBF gamma=0.08 | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | -0.037 +- 0.008 | -0.017 +- 0.009 | 0.019 +- 0.002 | -0.008 +- 0.004 |
+| E14 | late_crossing_v1 | Language trajectory edit | Rule adaptive CBF | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | -0.097 +- 0.009 | -0.072 +- 0.013 | 0.008 +- 0.001 | 0.035 +- 0.008 |
+| E9 | late_crossing_v1 | Language objective weights | Fixed CBF gamma=0.08 | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | -0.003 +- 0.004 | -0.003 +- 0.007 | 0.013 +- 0.003 | -0.004 +- 0.003 |
+| E9 | late_crossing_v1 | Language objective weights | Rule adaptive CBF | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | -0.063 +- 0.008 | -0.058 +- 0.013 | -0.004 +- 0.002 | 0.038 +- 0.007 |
+| E10 | narrow_gap_v1 | Language formulation constraints | Fixed CBF gamma=0.08 | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | 0.020 +- 0.011 | 0.008 +- 0.008 | 0.008 +- 0.003 | -0.013 +- 0.008 |
+| E10 | narrow_gap_v1 | Language formulation constraints | Rule adaptive CBF | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | -0.047 +- 0.014 | -0.054 +- 0.010 | -0.002 +- 0.002 | 0.016 +- 0.008 |
+| E13 | narrow_gap_v1 | Language risk prediction | Fixed CBF gamma=0.08 | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | 0.052 +- 0.013 | 0.039 +- 0.009 | 0.019 +- 0.019 | -0.078 +- 0.012 |
+| E13 | narrow_gap_v1 | Language risk prediction | Rule adaptive CBF | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | -0.015 +- 0.014 | -0.023 +- 0.008 | 0.006 +- 0.019 | -0.049 +- 0.008 |
+| E14 | narrow_gap_v1 | Language trajectory edit | Fixed CBF gamma=0.08 | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | -0.002 +- 0.003 | 0.012 +- 0.009 | 0.005 +- 0.003 | 0.016 +- 0.004 |
+| E14 | narrow_gap_v1 | Language trajectory edit | Rule adaptive CBF | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | -0.069 +- 0.007 | -0.050 +- 0.012 | 0.008 +- 0.002 | 0.044 +- 0.008 |
+| E9 | narrow_gap_v1 | Language objective weights | Fixed CBF gamma=0.08 | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | -0.002 +- 0.001 | -0.003 +- 0.006 | 0.008 +- 0.003 | 0.002 +- 0.002 |
+| E9 | narrow_gap_v1 | Language objective weights | Rule adaptive CBF | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | -0.069 +- 0.007 | -0.065 +- 0.010 | -0.000 +- 0.002 | 0.030 +- 0.008 |
+| E10 | noisy_prediction_v1 | Language formulation constraints | Fixed CBF gamma=0.08 | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | 0.015 +- 0.007 | -0.000 +- 0.044 | 0.009 +- 0.003 | -0.010 +- 0.012 |
+| E10 | noisy_prediction_v1 | Language formulation constraints | Rule adaptive CBF | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | -0.030 +- 0.010 | -0.038 +- 0.077 | -0.005 +- 0.002 | 0.017 +- 0.013 |
+| E13 | noisy_prediction_v1 | Language risk prediction | Fixed CBF gamma=0.08 | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | 0.115 +- 0.019 | 0.088 +- 0.094 | 0.008 +- 0.003 | -0.158 +- 0.040 |
+| E13 | noisy_prediction_v1 | Language risk prediction | Rule adaptive CBF | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | 0.069 +- 0.020 | 0.050 +- 0.093 | -0.002 +- 0.002 | -0.131 +- 0.038 |
+| E14 | noisy_prediction_v1 | Language trajectory edit | Fixed CBF gamma=0.08 | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | -0.016 +- 0.014 | 0.019 +- 0.124 | 0.018 +- 0.005 | 0.008 +- 0.014 |
+| E14 | noisy_prediction_v1 | Language trajectory edit | Rule adaptive CBF | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | -0.062 +- 0.013 | -0.019 +- 0.128 | 0.007 +- 0.002 | 0.034 +- 0.015 |
+| E9 | noisy_prediction_v1 | Language objective weights | Fixed CBF gamma=0.08 | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | -0.001 +- 0.003 | -0.042 +- 0.048 | 0.006 +- 0.006 | -0.007 +- 0.008 |
+| E9 | noisy_prediction_v1 | Language objective weights | Rule adaptive CBF | 50 | 0.000 +- 0.000 | 0.000 +- 0.000 | -0.047 +- 0.011 | -0.080 +- 0.074 | -0.002 +- 0.002 | 0.020 +- 0.014 |
+| E10 | point_mass_2d_dynamic_obstacle_v1 | Language formulation constraints | Fixed CBF gamma=0.08 | 50 | -0.060 +- 0.130 | 0.000 +- 0.000 | 0.017 +- 0.006 | 0.173 +- 0.237 | -0.007 +- 0.003 | 0.006 +- 0.007 |
+| E10 | point_mass_2d_dynamic_obstacle_v1 | Language formulation constraints | Rule adaptive CBF | 50 | 0.000 +- 0.125 | 0.000 +- 0.000 | -0.013 +- 0.011 | 0.003 +- 0.242 | -0.009 +- 0.004 | 0.019 +- 0.007 |
+| E13 | point_mass_2d_dynamic_obstacle_v1 | Language risk prediction | Fixed CBF gamma=0.08 | 50 | 0.020 +- 0.143 | 0.000 +- 0.000 | 0.130 +- 0.013 | 0.198 +- 0.229 | 0.004 +- 0.003 | -0.181 +- 0.026 |
+| E13 | point_mass_2d_dynamic_obstacle_v1 | Language risk prediction | Rule adaptive CBF | 50 | 0.080 +- 0.157 | 0.000 +- 0.000 | 0.100 +- 0.011 | 0.028 +- 0.230 | -0.006 +- 0.002 | -0.168 +- 0.025 |
+| E14 | point_mass_2d_dynamic_obstacle_v1 | Language trajectory edit | Fixed CBF gamma=0.08 | 50 | -0.140 +- 0.158 | 0.000 +- 0.000 | -0.012 +- 0.017 | 0.050 +- 0.250 | 0.018 +- 0.003 | 0.001 +- 0.006 |
+| E14 | point_mass_2d_dynamic_obstacle_v1 | Language trajectory edit | Rule adaptive CBF | 50 | -0.080 +- 0.166 | 0.000 +- 0.000 | -0.042 +- 0.017 | -0.120 +- 0.259 | 0.005 +- 0.012 | 0.015 +- 0.006 |
+| E9 | point_mass_2d_dynamic_obstacle_v1 | Language objective weights | Fixed CBF gamma=0.08 | 50 | -0.020 +- 0.119 | 0.000 +- 0.000 | -0.004 +- 0.004 | -0.009 +- 0.169 | -0.009 +- 0.004 | -0.006 +- 0.004 |
+| E9 | point_mass_2d_dynamic_obstacle_v1 | Language objective weights | Rule adaptive CBF | 50 | 0.040 +- 0.137 | 0.000 +- 0.000 | -0.034 +- 0.009 | -0.179 +- 0.201 | -0.010 +- 0.004 | 0.008 +- 0.006 |

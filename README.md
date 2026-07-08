@@ -17,7 +17,7 @@ Block C is the first language-interface block. Its purpose is not to prove that 
 | ID | Name | Language interface | Controller effect |
 |---|---|---|---|
 | E9 | language-to-objective | Maps intent to objective weights | Changes target, velocity, control, and terminal costs while CBF gamma stays fixed |
-| E10 | language-to-formulation / constraint | Maps intent to gamma and safety margin scale | Changes CBF rate and safety radius |
+| E10 | language-to-validated constraint parameters | Maps intent to validated gamma and safety margin scale | Changes CBF rate and safety radius |
 | E13 | language-to-risk | Maps context to risk class, gamma, obstacle inflation | Changes CBF gamma and obstacle inflation |
 | E14 | language-to-trajectory | Maps intent to waypoint/path edit | Edits reference path, then MPC-CBF re-optimizes |
 
@@ -51,6 +51,8 @@ Default scripts use:
 
 All language outputs pass through JSON schema-style validators before they can affect MPC-CBF. Invalid outputs are rejected and logged.
 
+`fixture_bundle_validity_rate` measures how many outputs in the fixture bundle pass validation. `selected_payload_valid` records whether the specific payload used for control was valid. The default fixtures intentionally include one valid and one invalid language output, so language methods report bundle validity `0.5` while `selected_payload_valid=True`.
+
 ## Shared Scenario
 
 ```text
@@ -61,6 +63,16 @@ Obstacle: circular moving obstacle crossing the direct path
 Low-level controller: MPC-CBF random shooting
 Dev benchmark: 10 seeds
 Paper benchmark: 50 seeds
+```
+
+Hard scenario suite:
+
+```text
+fast_crossing_v1
+late_crossing_v1
+head_on_v1
+narrow_gap_v1
+noisy_prediction_v1
 ```
 
 ## Repository Structure
@@ -103,7 +115,8 @@ python3 scripts/run_e14_language_to_trajectory.py --seeds 10
 Paper-scale run:
 
 ```bash
-python3 scripts/run_all_block_c_dev.py --seeds 50
+python3 scripts/run_all_block_c_paper.py
+python3 scripts/run_block_c_scenario_suite.py --seeds 50
 python3 scripts/build_tables_figures.py
 ```
 
@@ -141,7 +154,8 @@ Language and feasibility metrics:
 llm_mode
 prompt_id
 fixture_id
-language_validity_rate
+fixture_bundle_validity_rate
+selected_payload_valid
 optimization_feasibility_rate
 feedback_latency_ms
 gamma_before
@@ -156,6 +170,8 @@ trajectory_edit_id
 The default benchmark is deterministic with respect to fixture selection and random seeds. It uses local JSON fixtures and does not call external services.
 
 Invalid language fixture outputs are included intentionally so validator rejection is exercised in the default run.
+
+The active default backend is `random_shooting`. A CasADi/IPOPT class is retained as optional prototype code inherited from Block B, but it is not installed or used by the default Block C benchmark.
 
 ## References Needed For This Block
 
@@ -176,29 +192,38 @@ Invalid language fixture outputs are included intentionally so validator rejecti
 | Dynamic obstacle prediction and non-language adaptive gamma references | Block B | Strong non-language comparator |
 | Full online OpenAI/local LLM integration references | Future Block D/E | Block C defaults to deterministic fixtures |
 
-## Dev Results
+## Paper-Main Results
 
-Last local dev run: 2026-07-08, 10 seeds, no external LLM API.
+Last local paper-main run: 2026-07-08, 50 seeds, no external LLM API.
 
-| Experiment | Method | llm_mode | Runs | Success | Collision | Validity | Feasibility | Clearance | Solve |
-|---|---|---|---:|---:|---:|---:|---:|---:|---:|
-| E9 | Fixed CBF gamma=0.08 | rule | 10 | 0.900 | 0.000 | 1.000 | 0.964 | 1.282 | 1.824 |
-| E9 | Rule adaptive CBF | rule | 10 | 0.800 | 0.000 | 1.000 | 0.959 | 1.326 | 1.829 |
-| E9 | Language objective weights | mock | 10 | 0.900 | 0.000 | 0.500 | 0.960 | 1.275 | 1.833 |
-| E10 | Fixed CBF gamma=0.08 | rule | 10 | 0.900 | 0.000 | 1.000 | 0.964 | 1.282 | 1.856 |
-| E10 | Rule adaptive CBF | rule | 10 | 0.800 | 0.000 | 1.000 | 0.959 | 1.326 | 1.864 |
-| E10 | Language formulation constraints | mock | 10 | 0.800 | 0.000 | 0.500 | 0.983 | 1.312 | 1.859 |
-| E13 | Fixed CBF gamma=0.08 | rule | 10 | 0.900 | 0.000 | 1.000 | 0.964 | 1.282 | 1.859 |
-| E13 | Rule adaptive CBF | rule | 10 | 0.800 | 0.000 | 1.000 | 0.959 | 1.326 | 1.862 |
-| E13 | Language risk prediction | mock | 10 | 0.900 | 0.000 | 0.500 | 0.806 | 1.437 | 1.858 |
-| E14 | Fixed CBF gamma=0.08 | rule | 10 | 0.900 | 0.000 | 1.000 | 0.964 | 1.282 | 1.840 |
-| E14 | Rule adaptive CBF | rule | 10 | 0.800 | 0.000 | 1.000 | 0.959 | 1.326 | 1.864 |
-| E14 | Language trajectory edit | mock | 10 | 0.700 | 0.000 | 0.500 | 0.976 | 1.281 | 1.880 |
+| Experiment | Method | llm_mode | Runs | Success | Collision | Bundle validity | Selected valid | Feasibility | Min distance | Solve |
+|---|---|---|---:|---:|---:|---:|---|---:|---:|---:|
+| E9 | Fixed CBF gamma=0.08 | rule | 50 | 0.860 | 0.000 | 1.000 | True | 0.974 | 1.293 | 1.852 |
+| E9 | Rule adaptive CBF | rule | 50 | 0.800 | 0.000 | 1.000 | True | 0.960 | 1.323 | 1.845 |
+| E9 | Language objective weights | mock | 50 | 0.840 | 0.000 | 0.500 | True | 0.968 | 1.289 | 1.825 |
+| E10 | Fixed CBF gamma=0.08 | rule | 50 | 0.860 | 0.000 | 1.000 | True | 0.974 | 1.293 | 1.881 |
+| E10 | Rule adaptive CBF | rule | 50 | 0.800 | 0.000 | 1.000 | True | 0.960 | 1.323 | 1.870 |
+| E10 | Language formulation constraints | mock | 50 | 0.800 | 0.000 | 0.500 | True | 0.979 | 1.310 | 1.866 |
+| E13 | Fixed CBF gamma=0.08 | rule | 50 | 0.860 | 0.000 | 1.000 | True | 0.974 | 1.293 | 1.873 |
+| E13 | Rule adaptive CBF | rule | 50 | 0.800 | 0.000 | 1.000 | True | 0.960 | 1.323 | 1.864 |
+| E13 | Language risk prediction | mock | 50 | 0.880 | 0.000 | 0.500 | True | 0.792 | 1.423 | 1.860 |
+| E14 | Fixed CBF gamma=0.08 | rule | 50 | 0.860 | 0.000 | 1.000 | True | 0.974 | 1.293 | 1.845 |
+| E14 | Rule adaptive CBF | rule | 50 | 0.800 | 0.000 | 1.000 | True | 0.960 | 1.323 | 1.876 |
+| E14 | Language trajectory edit | mock | 50 | 0.720 | 0.000 | 0.500 | True | 0.975 | 1.280 | 1.879 |
 
 The table separates control metrics from language validity and optimization feasibility metrics.
+
+Current interpretation:
+
+- E13 language-to-risk is the strongest Block C v1 interface: it improves min obstacle distance over fixed CBF while preserving or slightly improving success in the base 50-seed run.
+- E10 behaves like validated constraint-parameter tuning: it is feasible and conservative, but does not improve task success over the rule-adaptive baseline.
+- E14 remains the weakest interface in the base scenario because waypoint edits reduce task completion.
+- Collision reduction is not the primary current claim. Most scenarios remain collision-free for all methods; fast crossing introduces a small collision signal for E10/E13 language variants.
 
 Generated table:
 
 ```text
 docs/tables/block_c_summary.md
+docs/tables/block_c_scenario_summary.md
+docs/tables/block_c_paired_delta.md
 ```

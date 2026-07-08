@@ -23,11 +23,17 @@ EXPERIMENT_LABELS = {
 }
 
 
-def run_experiment_config(config_path: str | Path, seeds: int | None = None, output_dir: str | Path | None = None) -> dict[str, Any]:
+def run_experiment_config(
+    config_path: str | Path,
+    seeds: int | None = None,
+    output_dir: str | Path | None = None,
+    scenario_path_override: str | Path | None = None,
+    write_doc_report: bool = True,
+) -> dict[str, Any]:
     root = Path(config_path).resolve().parents[1]
     config = json.loads(Path(config_path).read_text())
     experiment_id = config["experiment_id"]
-    scenario_path = root / config["scenario_path"]
+    scenario_path = root / scenario_path_override if scenario_path_override else root / config["scenario_path"]
     fixture_path = root / config["fixture_path"]
     scenario = load_scenario(scenario_path)
     seed_count = int(seeds or config.get("dev_seeds", scenario.simulation.dev_seeds))
@@ -45,6 +51,14 @@ def run_experiment_config(config_path: str | Path, seeds: int | None = None, out
             seeded_scenario = scenario_for_seed(scenario, seed)
             trace = simulate_run(seeded_scenario, seed, group)
             summary = summarize_trace(trace)
+            summary.update(
+                {
+                    "seed": seed,
+                    "scenario_id": scenario.scenario_id,
+                    "method": group["label"],
+                    "controller_method": group["controller_method"],
+                }
+            )
             summary.update(_run_language_summary(trace, group))
             runs.append(json_ready(summary))
             all_trace_rows.extend(trace)
@@ -78,7 +92,8 @@ def run_experiment_config(config_path: str | Path, seeds: int | None = None, out
     write_trace_csv(out / "trace.csv", all_trace_rows)
     plot_trajectory(out / "trajectory.png", scenario, seed_zero_traces)
     plot_distance(out / "distance_to_obstacle.png", seed_zero_traces)
-    write_report(root / "docs" / f"exp_{experiment_id.lower()}_report.md", summary_doc)
+    if write_doc_report:
+        write_report(root / "docs" / f"exp_{experiment_id.lower()}_report.md", summary_doc)
     return summary_doc
 
 
@@ -146,19 +161,20 @@ def write_report(path: str | Path, summary_doc: dict[str, Any]) -> None:
         "- Backend: `random_shooting`",
         f"- Rejected language outputs: `{summary_doc['invalid_language_outputs_rejected']}`",
         "",
-        "| Method | llm_mode | Runs | Success | Collision | Language validity | Feasibility | Clearance | Solve time |",
-        "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+        "| Method | llm_mode | Runs | Success | Collision | Bundle validity | Selected valid | Feasibility | Clearance | Solve time |",
+        "|---|---|---:|---:|---:|---:|---|---:|---:|---:|",
     ]
     for label, item in summary_doc["results"].items():
         aggregate = item["aggregate"]
         lines.append(
-            "| {label} | {llm_mode} | {runs} | {success:.3f} | {collision:.3f} | {validity:.3f} | {feasible:.3f} | {clearance:.3f} | {solve:.3f} |".format(
+            "| {label} | {llm_mode} | {runs} | {success:.3f} | {collision:.3f} | {bundle_validity:.3f} | {selected_valid} | {feasible:.3f} | {clearance:.3f} | {solve:.3f} |".format(
                 label=label,
                 llm_mode=aggregate.get("llm_mode", ""),
                 runs=int(aggregate["runs"]),
                 success=float(aggregate["success_rate"]),
                 collision=float(aggregate["collision_rate"]),
-                validity=float(aggregate["language_validity_rate"]),
+                bundle_validity=float(aggregate["fixture_bundle_validity_rate"]),
+                selected_valid=str(bool(aggregate["selected_payload_valid"])),
                 feasible=float(aggregate["optimization_feasibility_rate"]),
                 clearance=float(aggregate["min_obstacle_distance_mean"]),
                 solve=float(aggregate["mean_solve_time_ms"]),
@@ -191,6 +207,8 @@ def _method_groups(
         "experiment_id": experiment_id,
         "gamma_before": fixed_gamma,
         "language_validity_rate": 1.0,
+        "fixture_bundle_validity_rate": 1.0,
+        "selected_payload_valid": True,
         "feedback_latency_ms": 0.0,
         "prompt_id": "",
         "fixture_id": "",
@@ -225,6 +243,8 @@ def _method_groups(
         "prompt_id": payload["prompt_id"],
         "fixture_id": payload["fixture_id"],
         "language_validity_rate": validation["validity_rate"],
+        "fixture_bundle_validity_rate": validation["validity_rate"],
+        "selected_payload_valid": True,
         "language_payload": payload,
     }
     if experiment_id == "E9":
@@ -269,6 +289,8 @@ def _language_trace_fields(group: dict[str, Any]) -> dict[str, Any]:
         "prompt_id": group.get("prompt_id", ""),
         "fixture_id": group.get("fixture_id", ""),
         "language_validity_rate": group.get("language_validity_rate", 1.0),
+        "fixture_bundle_validity_rate": group.get("fixture_bundle_validity_rate", 1.0),
+        "selected_payload_valid": group.get("selected_payload_valid", True),
         "feedback_latency_ms": group.get("feedback_latency_ms", 0.0),
         "gamma_before": group.get("gamma_before", ""),
         "gamma_after": "" if group.get("gamma_after") is None else group.get("gamma_after"),
@@ -288,6 +310,8 @@ def _run_language_summary(rows: list[dict[str, Any]], group: dict[str, Any]) -> 
         "prompt_id": group.get("prompt_id", ""),
         "fixture_id": group.get("fixture_id", ""),
         "language_validity_rate": float(group.get("language_validity_rate", 1.0)),
+        "fixture_bundle_validity_rate": float(group.get("fixture_bundle_validity_rate", 1.0)),
+        "selected_payload_valid": bool(group.get("selected_payload_valid", True)),
         "optimization_feasibility_rate": 1.0 - float(np.mean([bool(row["infeasible"]) for row in rows])),
         "feedback_latency_ms": float(group.get("feedback_latency_ms", 0.0)),
         "gamma_before": float(group.get("gamma_before", 0.08)),
@@ -309,6 +333,8 @@ def _aggregate_language_metrics(runs: list[dict[str, Any]]) -> dict[str, Any]:
         "prompt_id": first.get("prompt_id", ""),
         "fixture_id": first.get("fixture_id", ""),
         "language_validity_rate": mean_numeric("language_validity_rate"),
+        "fixture_bundle_validity_rate": mean_numeric("fixture_bundle_validity_rate"),
+        "selected_payload_valid": bool(first.get("selected_payload_valid", True)),
         "optimization_feasibility_rate": mean_numeric("optimization_feasibility_rate"),
         "feedback_latency_ms": mean_numeric("feedback_latency_ms"),
         "gamma_before": mean_numeric("gamma_before"),

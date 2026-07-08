@@ -11,7 +11,7 @@ The default benchmark is deterministic and uses mock language fixtures, not exte
 | ID | Interface | Language output affects |
 |---|---|---|
 | E9 | language-to-objective | MPC objective weights |
-| E10 | language-to-formulation / constraint | CBF gamma and safety margin scale |
+| E10 | language-to-validated constraint parameters | CBF gamma and safety margin scale |
 | E13 | language-to-risk | risk class, gamma, obstacle inflation |
 | E14 | language-to-trajectory | reference waypoints before MPC-CBF re-optimization |
 
@@ -41,6 +41,27 @@ local
 Default scripts use `mock` for language fixtures and `rule` for non-language baselines.
 
 All language outputs must pass validators before they can affect MPC-CBF. Invalid outputs are rejected and logged in each `summary.json` and `docs/exp_<id>_report.md`.
+
+`fixture_bundle_validity_rate` measures validation coverage over all outputs in a fixture file. `selected_payload_valid` records whether the specific payload selected for control was valid.
+
+## Scenario Suite
+
+The paper scenario suite includes:
+
+```text
+point_mass_2d_dynamic_obstacle_v1
+fast_crossing_v1
+late_crossing_v1
+head_on_v1
+narrow_gap_v1
+noisy_prediction_v1
+```
+
+Run it with:
+
+```bash
+python3 scripts/run_block_c_scenario_suite.py --seeds 50
+```
 
 ## Outputs
 
@@ -78,7 +99,8 @@ Language/optimization metrics:
 llm_mode
 prompt_id
 fixture_id
-language_validity_rate
+fixture_bundle_validity_rate
+selected_payload_valid
 optimization_feasibility_rate
 feedback_latency_ms
 gamma_before

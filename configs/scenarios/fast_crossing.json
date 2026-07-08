@@ -1,0 +1,40 @@
+{
+  "scenario_id": "fast_crossing_v1",
+  "robot": {
+    "model": "point_mass_2d",
+    "state": ["x", "y", "vx", "vy"],
+    "control": ["ax", "ay"],
+    "start": [0.0, 0.0, 0.0, 0.0],
+    "target": [5.0, 0.0],
+    "radius": 0.12,
+    "max_speed": 1.4,
+    "max_accel": 2.2,
+    "target_tolerance": 0.18
+  },
+  "obstacle": {
+    "shape": "circle",
+    "radius": 0.38,
+    "initial_position": [2.35, -1.15],
+    "velocity": [0.0, 0.78]
+  },
+  "simulation": {
+    "dt": 0.1,
+    "horizon_steps": 14,
+    "max_steps": 100,
+    "dev_seeds": 10,
+    "paper_seeds": 50,
+    "candidate_sequences": 384,
+    "seed_obstacle_position_std": [0.05, 0.09],
+    "seed_obstacle_velocity_std": [0.0, 0.05]
+  },
+  "metrics": [
+    "success_rate",
+    "collision_rate",
+    "min_obstacle_distance_mean",
+    "min_obstacle_distance_std",
+    "path_length",
+    "completion_time",
+    "mean_solve_time_ms",
+    "solver_failure_rate"
+  ]
+}

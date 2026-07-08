@@ -1,15 +1,15 @@
 # E13 Report
 
 - Scenario: `point_mass_2d_dynamic_obstacle_v1`
-- Seeds: `10`
+- Seeds: `50`
 - Backend: `random_shooting`
 - Rejected language outputs: `1`
 
-| Method | llm_mode | Runs | Success | Collision | Language validity | Feasibility | Clearance | Solve time |
-|---|---|---:|---:|---:|---:|---:|---:|---:|
-| Fixed CBF gamma=0.08 | rule | 10 | 0.900 | 0.000 | 1.000 | 0.964 | 1.282 | 1.859 |
-| Rule adaptive CBF | rule | 10 | 0.800 | 0.000 | 1.000 | 0.959 | 1.326 | 1.862 |
-| Language risk prediction | mock | 10 | 0.900 | 0.000 | 0.500 | 0.806 | 1.437 | 1.858 |
+| Method | llm_mode | Runs | Success | Collision | Bundle validity | Selected valid | Feasibility | Clearance | Solve time |
+|---|---|---:|---:|---:|---:|---|---:|---:|---:|
+| Fixed CBF gamma=0.08 | rule | 50 | 0.860 | 0.000 | 1.000 | True | 0.974 | 1.293 | 1.873 |
+| Rule adaptive CBF | rule | 50 | 0.800 | 0.000 | 1.000 | True | 0.960 | 1.323 | 1.864 |
+| Language risk prediction | mock | 50 | 0.880 | 0.000 | 0.500 | True | 0.792 | 1.423 | 1.860 |
 
 ## Rejected Language Outputs
 
