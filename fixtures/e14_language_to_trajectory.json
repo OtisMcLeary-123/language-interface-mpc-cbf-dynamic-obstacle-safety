@@ -1,0 +1,28 @@
+{
+  "experiment_id": "E14",
+  "description": "Mock language-to-trajectory outputs for deterministic Block C experiments.",
+  "outputs": [
+    {
+      "fixture_id": "e14_mock_upper_detour_v1",
+      "prompt_id": "take_wider_upper_detour",
+      "llm_mode": "mock",
+      "trajectory_edit_id": "upper_detour",
+      "waypoints": [
+        [1.5, 0.22],
+        [2.7, 0.42],
+        [4.0, 0.18],
+        [5.0, 0.0]
+      ]
+    },
+    {
+      "fixture_id": "e14_invalid_outside_workspace",
+      "prompt_id": "invalid_trajectory_fixture",
+      "llm_mode": "mock",
+      "trajectory_edit_id": "bad_detour",
+      "waypoints": [
+        [2.5, 5.5],
+        [5.0, 0.0]
+      ]
+    }
+  ]
+}

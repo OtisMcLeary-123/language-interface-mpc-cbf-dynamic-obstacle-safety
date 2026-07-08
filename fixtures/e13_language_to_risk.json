@@ -1,0 +1,22 @@
+{
+  "experiment_id": "E13",
+  "description": "Mock language-to-risk outputs for deterministic Block C experiments.",
+  "outputs": [
+    {
+      "fixture_id": "e13_mock_high_risk_crossing_v1",
+      "prompt_id": "fast_obstacle_uncertain_prediction",
+      "llm_mode": "mock",
+      "risk_class": "high",
+      "gamma": 0.06,
+      "obstacle_inflation": 0.08
+    },
+    {
+      "fixture_id": "e13_invalid_unknown_risk",
+      "prompt_id": "invalid_risk_fixture",
+      "llm_mode": "mock",
+      "risk_class": "extreme",
+      "gamma": 0.06,
+      "obstacle_inflation": 0.08
+    }
+  ]
+}

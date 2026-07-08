@@ -1,0 +1,20 @@
+{
+  "experiment_id": "E10",
+  "description": "Mock language-to-formulation outputs for deterministic Block C experiments.",
+  "outputs": [
+    {
+      "fixture_id": "e10_mock_tighter_cbf_v1",
+      "prompt_id": "make_safety_margin_conservative",
+      "llm_mode": "mock",
+      "gamma": 0.08,
+      "safety_margin_scale": 1.12
+    },
+    {
+      "fixture_id": "e10_invalid_gamma_too_large",
+      "prompt_id": "invalid_constraint_fixture",
+      "llm_mode": "mock",
+      "gamma": 1.40,
+      "safety_margin_scale": 1.10
+    }
+  ]
+}

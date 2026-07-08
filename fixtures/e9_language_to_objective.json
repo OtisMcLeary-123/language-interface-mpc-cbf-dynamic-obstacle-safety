@@ -1,0 +1,28 @@
+{
+  "experiment_id": "E9",
+  "description": "Mock language-to-objective outputs for deterministic Block C experiments.",
+  "outputs": [
+    {
+      "fixture_id": "e9_mock_cautious_objective_v1",
+      "prompt_id": "cautious_direct_path",
+      "llm_mode": "mock",
+      "objective_id": "cautious_progress",
+      "objective_weights": {
+        "target": 1.15,
+        "velocity": 0.08,
+        "control": 0.03,
+        "terminal": 14.0
+      }
+    },
+    {
+      "fixture_id": "e9_invalid_negative_weight",
+      "prompt_id": "invalid_objective_fixture",
+      "llm_mode": "mock",
+      "objective_id": "invalid",
+      "objective_weights": {
+        "target": -2.0,
+        "velocity": 0.05
+      }
+    }
+  ]
+}

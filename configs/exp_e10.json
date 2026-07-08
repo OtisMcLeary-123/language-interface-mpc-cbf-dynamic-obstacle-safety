@@ -1,0 +1,10 @@
+{
+  "experiment_id": "E10",
+  "name": "language_to_formulation",
+  "scenario_path": "configs/scenario_point_mass_2d.json",
+  "fixture_path": "fixtures/e10_language_to_formulation.json",
+  "dev_seeds": 10,
+  "paper_seeds": 50,
+  "fixed_gamma": 0.08,
+  "llm_mode": "mock"
+}

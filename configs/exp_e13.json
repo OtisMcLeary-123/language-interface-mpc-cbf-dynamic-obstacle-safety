@@ -1,0 +1,10 @@
+{
+  "experiment_id": "E13",
+  "name": "language_to_risk",
+  "scenario_path": "configs/scenario_point_mass_2d.json",
+  "fixture_path": "fixtures/e13_language_to_risk.json",
+  "dev_seeds": 10,
+  "paper_seeds": 50,
+  "fixed_gamma": 0.08,
+  "llm_mode": "mock"
+}
