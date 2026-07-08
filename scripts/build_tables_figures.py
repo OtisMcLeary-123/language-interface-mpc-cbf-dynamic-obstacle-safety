@@ -5,9 +5,17 @@ import csv
 import json
 import math
 from pathlib import Path
+import shutil
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
+HARD_SCENARIOS = [
+    "fast_crossing_v1",
+    "late_crossing_v1",
+    "head_on_v1",
+    "narrow_gap_v1",
+    "noisy_prediction_v1",
+]
 
 
 def collect_rows() -> list[dict[str, Any]]:
@@ -82,6 +90,7 @@ def write_tables(rows: list[dict[str, Any]]) -> None:
 
     write_paired_delta_table(out)
     write_scenario_table(out, rows)
+    copy_hard_scenario_figures()
 
 
 def write_paired_delta_table(out: Path) -> None:
@@ -167,6 +176,22 @@ def write_scenario_table(out: Path, rows: list[dict[str, Any]]) -> None:
                     feasible=float(row["optimization_feasibility_rate"]),
                 )
             )
+
+
+def copy_hard_scenario_figures() -> None:
+    out = ROOT / "docs/figures/hard_scenarios"
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True, exist_ok=True)
+    for scenario in HARD_SCENARIOS:
+        source_dir = ROOT / "results/scenario_suite" / scenario / "exp_e13"
+        for source_name, target_name in [
+            ("trajectory.png", f"{scenario}_e13_trajectory.png"),
+            ("distance_to_obstacle.png", f"{scenario}_e13_clearance.png"),
+        ]:
+            source = source_dir / source_name
+            if source.exists():
+                shutil.copy(source, out / target_name)
 
 
 def mean_std_ci(values: list[float]) -> dict[str, float]:

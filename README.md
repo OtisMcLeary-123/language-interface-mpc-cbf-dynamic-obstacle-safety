@@ -220,6 +220,40 @@ Current interpretation:
 - E14 remains the weakest interface in the base scenario because waypoint edits reduce task completion.
 - Collision reduction is not the primary current claim. Most scenarios remain collision-free for all methods; fast crossing introduces a small collision signal for E10/E13 language variants.
 
+## Hard Scenario Figures
+
+Figures below show the E13 language-to-risk run for each hard scenario. Each trajectory plot overlays Fixed CBF, Rule adaptive CBF, and Language risk prediction; each clearance plot shows distance-to-obstacle clearance over time.
+
+### Fast Crossing
+
+![Fast crossing trajectory](docs/figures/hard_scenarios/fast_crossing_v1_e13_trajectory.png)
+
+![Fast crossing clearance](docs/figures/hard_scenarios/fast_crossing_v1_e13_clearance.png)
+
+### Late Crossing
+
+![Late crossing trajectory](docs/figures/hard_scenarios/late_crossing_v1_e13_trajectory.png)
+
+![Late crossing clearance](docs/figures/hard_scenarios/late_crossing_v1_e13_clearance.png)
+
+### Head-On
+
+![Head-on trajectory](docs/figures/hard_scenarios/head_on_v1_e13_trajectory.png)
+
+![Head-on clearance](docs/figures/hard_scenarios/head_on_v1_e13_clearance.png)
+
+### Narrow Gap
+
+![Narrow gap trajectory](docs/figures/hard_scenarios/narrow_gap_v1_e13_trajectory.png)
+
+![Narrow gap clearance](docs/figures/hard_scenarios/narrow_gap_v1_e13_clearance.png)
+
+### Noisy Prediction
+
+![Noisy prediction trajectory](docs/figures/hard_scenarios/noisy_prediction_v1_e13_trajectory.png)
+
+![Noisy prediction clearance](docs/figures/hard_scenarios/noisy_prediction_v1_e13_clearance.png)
+
 Generated table:
 
 ```text
